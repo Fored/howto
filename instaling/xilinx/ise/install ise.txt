@@ -1,0 +1,35 @@
+sudo mkdir /mnt/iso
+sudo mount -o loop ../Xilinx\ ISE\ Design\ Suite_14.7_1015_1.iso /mnt/iso
+cd /mnt/iso
+./xsetup
+
+sudo cp ./ISE.desktop /usr/share/applications/
+sudo cp ./ChipScope.desktop /usr/share/applications/
+sudo cp ./libQt_Network_lin64.so /opt/Xilinx/14.7/ISE_DS/common/lib/lin64/libQt_Network.so
+sudo dnf install libnsl.x86_64
+cd ../install\ drivers/
+./tune_usb_cable.sh
+/opt/Xilinx/14.7/ISE_DS/common/bin/lin64/xlcm
+sudo umount /mnt/iso
+
+решение проблем при компила 233 из мрика
+ошибка по java:
+cd ~/Downloads
+wget https://github.com/adoptium/temurin8-binaries/releases/download/jdk8u492-b09/OpenJDK8U-jre_x64_linux_hotspot_8u492b09.tar.gz
+sudo mkdir -p /opt/java
+sudo tar -xzf OpenJDK8U-jre_x64_linux_hotspot_8u492b09.tar.gz -C /opt/java
+ls -al /opt/java
+cd /opt/Xilinx/14.7/ISE_DS/ISE/java/lin64
+sudo mv jre jre.orig
+sudo ln -s /opt/java/jdk8u492-b09-jre jre
+/opt/Xilinx/14.7/ISE_DS/ISE/java/lin64/jre/bin/java -version
+
+ошибка на последнем этапе компила, когда делается итоговый bit:
+/opt/Xilinx/14.7/ISE_DS/EDK/gnu/microblaze/lin/bin/mb-ar --version
+sudo dnf install glibc.i686 libstdc++.i686 zlib-ng-compat.i686
+/opt/Xilinx/14.7/ISE_DS/EDK/gnu/microblaze/lin/bin/mb-ar --version
+
+Для удаления
+cd /opt/Xilinx/14.7/LabTools/.xinstall/bin/lin64/
+./xsetup --uninstall
+    !!!XPS НЕ РАБОТАЕТ

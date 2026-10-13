@@ -1,0 +1,17 @@
+# Локальные сертификаты и закрытые ключи restic.
+*.crt
+*.pem
+*.der
+*.key
+*.p12
+*.pfx
+
+# Локальная конфигурация, пароли и состояние резервного копирования.
+config.json
+rest-server-password
+repository-password
+backup-incomplete
+
+# Диагностические логи могут содержать адрес сервера и личные пути.
+*.log
+logs/
